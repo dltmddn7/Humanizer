@@ -1,0 +1,9 @@
+name = "humantone-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# 사이트 주소가 정해지면 "*" 대신 그 주소로 바꾸세요. 예: "https://humantone.pages.dev"
+# 여러 개는 쉼표로 구분합니다.
+ALLOWED_ORIGIN = "*"

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>휴먼톤 · AI 문장 휴머나이저</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">
+        <span class="logo-mark">H</span>
+        <span class="logo-text">휴먼톤</span>
+      </a>
+      <nav class="nav">
+        <a href="#tool">변환기</a>
+        <a href="#how">사용 방법</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>딱딱한 AI 문장을<br /><span class="accent">사람이 쓴 것처럼</span> 자연스럽게</h1>
+        <p class="hero-sub">반복되는 접속사, 기계적인 문장 구조, 과한 격식체를 찾아 읽기 편한 문장으로 다듬어 드립니다.</p>
+      </div>
+    </section>
+
+    <section id="tool" class="tool">
+      <div class="container">
+        <div class="options">
+          <div class="option-group">
+            <span class="option-label">작업</span>
+            <div class="segmented" id="taskGroup">
+              <button type="button" class="seg active" data-task="humanize">자연스럽게 다듬기</button>
+              <button type="button" class="seg" data-task="paraphrase">패러프레이징</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="option-label">엔진</span>
+            <div class="segmented" id="engineGroup">
+              <button type="button" class="seg active" data-engine="ai">AI 변환</button>
+              <button type="button" class="seg" data-engine="rules">기본 변환</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <span class="option-label">문체</span>
+            <div class="segmented" id="modeGroup">
+              <button type="button" class="seg active" data-mode="natural">자연스럽게</button>
+              <button type="button" class="seg" data-mode="academic">학술체 (~한다)</button>
+              <button type="button" class="seg" data-mode="casual">친근하게 (해요체)</button>
+              <button type="button" class="seg" data-mode="formal">격식 유지</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label class="option-label" for="strength">변환 강도 <b id="strengthValue">보통</b></label>
+            <input type="range" id="strength" min="1" max="3" step="1" value="2" />
+          </div>
+        </div>
+
+        <div class="source-wrap">
+        <label class="toggle source-toggle">
+          <input type="checkbox" id="citeEnabled" />
+          <span>결과에 출처 붙이기</span>
+        </label>
+        <details class="source-box" id="sourceBox">
+          <summary>
+            <span>출처 표기</span>
+            <span class="source-status" id="sourceStatus">입력 안 됨</span>
+          </summary>
+          <div class="source-grid">
+            <label>자료 유형
+              <select data-src="type">
+                <option value="article">논문·학술지</option>
+                <option value="book">책</option>
+                <option value="web">웹페이지·기사</option>
+              </select>
+            </label>
+            <label>인용 스타일
+              <select id="citeStyle">
+                <option value="apa">APA 7판</option>
+                <option value="mla">MLA 9판</option>
+                <option value="chicago">Chicago (저자-연도)</option>
+              </select>
+            </label>
+            <label>본문 표기 위치
+              <select id="citePlacement">
+                <option value="paragraph">문단마다</option>
+                <option value="end">글 끝에 한 번</option>
+              </select>
+            </label>
+            <label class="wide">저자 <small>여러 명은 ; 로 구분 (예: 홍길동; Smith, John)</small>
+              <input type="text" data-src="authors" />
+            </label>
+            <label>연도
+              <input type="text" data-src="year" placeholder="2024" />
+            </label>
+            <label class="wide">제목
+              <input type="text" data-src="title" />
+            </label>
+            <label class="wide">학술지명 / 출판사 / 사이트명
+              <input type="text" data-src="container" />
+            </label>
+            <label>권
+              <input type="text" data-src="volume" />
+            </label>
+            <label>호
+              <input type="text" data-src="issue" />
+            </label>
+            <label>수록 쪽 <small>참고문헌용</small>
+              <input type="text" data-src="pages" placeholder="45-67" />
+            </label>
+            <label>인용 쪽 <small>본문 표기용</small>
+              <input type="text" data-src="citePage" placeholder="52" />
+            </label>
+            <label class="wide">URL / DOI
+              <input type="text" data-src="url" placeholder="https://doi.org/..." />
+            </label>
+          </div>
+          <div class="cite-preview">
+            <div><b>본문 표기</b> <span id="previewInText">-</span></div>
+            <div><b>참고문헌</b> <span id="previewRef">-</span></div>
+          </div>
+        </details>
+        </div>
+
+        <div class="editor-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>원문</h2>
+              <div class="score-chip" id="inputScore" title="참고용 추정치입니다">AI 문체 지수 <b>-</b></div>
+            </div>
+            <textarea id="inputText" maxlength="5000" placeholder="AI가 작성한 문장을 여기에 붙여넣으세요."></textarea>
+            <div class="panel-foot">
+              <span class="count" id="inputCount">0자</span>
+              <div class="actions">
+                <button type="button" class="btn ghost" id="sampleBtn">예시 넣기</button>
+                <button type="button" class="btn ghost" id="clearBtn">지우기</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="center-action">
+            <button type="button" class="btn primary" id="convertBtn">
+              <span>변환하기</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2>변환 결과</h2>
+              <div class="score-chip" id="outputScore" title="참고용 추정치입니다">AI 문체 지수 <b>-</b></div>
+            </div>
+            <div id="outputText" class="output" aria-live="polite">
+              <p class="placeholder">변환된 문장이 여기에 표시됩니다.</p>
+            </div>
+            <div class="reference" id="referenceBox" hidden>
+              <h3>참고문헌</h3>
+              <p id="referenceText"></p>
+            </div>
+            <div class="panel-foot">
+              <span class="count" id="outputCount">0자 · 수정 0곳</span>
+              <div class="actions">
+                <label class="toggle">
+                  <input type="checkbox" id="highlightToggle" checked />
+                  <span id="highlightLabel">수정 부분 표시</span>
+                </label>
+                <button type="button" class="btn ghost" id="retryBtn" disabled>다시 변환</button>
+                <button type="button" class="btn ghost" id="copyBtn" disabled>복사</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="notice">AI 문체 지수는 접속사 반복, 문장 길이의 단조로움 등을 바탕으로 계산한 참고용 추정치이며 실제 검사 도구의 결과와 다를 수 있습니다. 변환된 글은 반드시 직접 읽고 내용이 맞는지 확인하세요.</p>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="container">
+        <h2 class="section-title">이렇게 다듬어요</h2>
+        <div class="cards">
+          <article class="card">
+            <div class="card-num">01</div>
+            <h3>상투적인 표현 교체</h3>
+            <p>"또한", "결론적으로", "~하는 것이 중요합니다"처럼 AI가 자주 쓰는 표현을 상황에 맞는 말로 바꿉니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">02</div>
+            <h3>문장 리듬 조절</h3>
+            <p>길이가 비슷한 문장이 이어지면 일부를 나누거나 합쳐서 읽는 리듬에 변화를 줍니다.</p>
+          </article>
+          <article class="card">
+            <div class="card-num">03</div>
+            <h3>문체 통일</h3>
+            <p>원하는 문체(자연스럽게, 해요체, 격식체)를 고르면 문장 끝을 그에 맞게 맞춥니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="container">
+        <h2 class="section-title">자주 묻는 질문</h2>
+        <details>
+          <summary>입력한 글이 서버로 전송되나요?</summary>
+          <p>"AI 변환"을 쓰면 글을 다듬기 위해 AI 서버로 보내며, 휴먼톤은 글을 따로 저장하지 않습니다. "기본 변환"은 브라우저 안에서만 처리되어 어디로도 전송되지 않습니다.</p>
+        </details>
+        <details>
+          <summary>패러프레이징과 출처 표기는 어떻게 쓰나요?</summary>
+          <p>"패러프레이징"을 고르면 AI가 유의어만 바꾸는 것이 아니라 핵심 내용을 새 문장 구조로 다시 씁니다. 원문과 너무 비슷하게 남은 문장은 빨간 밑줄로 표시되니 직접 한 번 더 고쳐 주세요. 다른 사람의 글을 바꿔 썼다면 "출처 표기"에 자료 정보를 입력해 본문 인용과 참고문헌을 함께 붙이세요. 바꿔 썼더라도 출처를 밝혀야 표절이 되지 않습니다.</p>
+        </details>
+        <details>
+          <summary>영어 문장도 변환되나요?</summary>
+          <p>네. 영어는 "Furthermore", "It is important to note that" 같은 표현을 다듬고, 친근 모드에서는 축약형(it's, don't)을 사용합니다.</p>
+        </details>
+        <details>
+          <summary>결과가 마음에 들지 않으면요?</summary>
+          <p>"다시 변환"을 누르면 다른 표현 조합으로 새로 만들어 줍니다. 변환 강도를 바꿔 보는 것도 좋습니다.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 휴먼톤</div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/rules.js"></script>
+  <script src="js/humanizer.js"></script>
+  <script src="js/citation.js"></script>
+  <script src="js/similarity.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
